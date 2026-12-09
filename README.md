@@ -4,6 +4,7 @@
 
 - 게임: https://techkwon.github.io/nb3-hanok-game/
 - 프롬프트 모음: https://techkwon.github.io/nb3-hanok-game/prompts.html
+- 영상(2026-12-10 19:00 공개): https://youtu.be/cBrWWooo4lQ
 
 조작: 방향키/WASD로 이동, Space/E로 상자 열기·감 따기. 휴대폰은 화면 버튼.
 
