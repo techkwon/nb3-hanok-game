@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>한옥 마당 — 그림 한 장으로 만든 게임</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>window.__hanokBoot = new Promise(function (r) { window.__hanokBootResolve = r; });</script>
+  <meta name="description" content="나노바나나3로 그린 그림 한 장을 Antigravity(agy)가 걸어 다니는 게임으로 만든 데모 · 누구나쉽게 23편" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gameCanvas" width="1344" height="756" aria-label="한옥 마당 게임 화면"></canvas>
+
+    <!-- Top-left title -->
+    <header id="hud-top">
+      <div class="title-pill">한옥 마당<span class="tp-long"> — 그림 한 장으로 만든 게임</span> · <a href="prompts.html">프롬프트 모음</a></div>
+      <div class="hud-actions">
+        <div id="persimmon-badge" class="badge hidden" aria-live="polite">
+          <span class="persimmon-dot"></span>
+          <span id="persimmon-count">0</span>
+        </div>
+        <span id="fs-slot"></span>
+        <button id="btn-replay" class="btn-pill" type="button" title="인트로부터 다시 보기">처음부터</button>
+      </div>
+    </header>
+
+    <!-- Center-bottom intro caption -->
+    <div id="intro-caption" class="intro-caption hidden" aria-live="polite">
+      <div id="caption-text" class="caption-text"></div>
+      <div class="caption-skip">아무 키나 누르거나 화면을 터치하면 건너뜁니다</div>
+    </div>
+
+    <!-- Toast / dialogue banner during gameplay -->
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <!-- Bottom control hint -->
+    <footer id="hud-bottom">
+      <div id="controls-hint" class="hint-pill">이동: 방향키 / WASD · 상호작용: Space / E</div>
+    </footer>
+
+    <!-- On-screen touch controls (shown on touch devices) -->
+    <div id="touch-controls" class="touch-controls hidden" aria-label="터치 조작">
+      <div class="dpad" id="dpad">
+        <button type="button" class="dpad-btn up" data-dir="up" aria-label="위">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="left" aria-label="왼쪽">◀</button>
+        <button type="button" class="dpad-btn right" data-dir="right" aria-label="오른쪽">▶</button>
+        <button type="button" class="dpad-btn down" data-dir="down" aria-label="아래">▼</button>
+      </div>
+      <button type="button" id="btn-action" class="action-btn" aria-label="상호작용">확인</button>
+    </div>
+
+    <!-- Loading screen -->
+    <div id="loading" class="loading-overlay">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <div>한옥 마당 불러오는 중...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="brand/boot.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

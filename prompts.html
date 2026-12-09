@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>프롬프트 모음 — 그림 한 장으로 만든 한옥 마당 게임</title>
+<meta name="description" content="나노바나나3(gemini-nano-banana-3)로 그림·레이어를 만들고 Antigravity(agy)가 게임으로 조립한 과정의 프롬프트 원문과 조사 정리 · 누구나쉽게 23편" />
+<style>
+:root { --bg:#14110e; --panel:#1d1915; --line:#3a322a; --ink:#f1e9dc; --dim:#b3a691; --hl:#e8692e; --ok:#3fb39a; --mustard:#c9962b; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+a { color:var(--hl); }
+.wrap { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+header.hero { padding:56px 0 28px; border-bottom:1px solid var(--line); margin-bottom:8px; }
+.kicker { color:var(--dim); font-size:13px; letter-spacing:.08em; }
+h1 { font-size:clamp(28px,5vw,42px); line-height:1.25; margin:8px 0 12px; letter-spacing:-.01em; }
+h1 em { font-style:normal; color:var(--hl); }
+.lead { color:var(--dim); max-width:680px; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:999px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; }
+.btn.primary { background:var(--hl); border-color:var(--hl); color:#1a0f08; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; padding:14px 0; border-bottom:1px solid var(--line); }
+nav.toc a { color:var(--dim); text-decoration:none; } nav.toc a:hover { color:var(--ink); }
+section { padding-top:40px; }
+h2 { font-size:22px; margin:0 0 4px; } h2 .n { color:var(--hl); margin-right:8px; font-variant-numeric:tabular-nums; }
+h3 { font-size:17px; margin:22px 0 6px; }
+.sub { color:var(--dim); margin:0 0 14px; }
+.prompt { margin:14px 0 18px; border:1px solid var(--line); border-radius:10px; background:var(--panel); overflow:hidden; }
+.prompt figcaption { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); font-size:13.5px; }
+.prompt .pt { font-weight:700; } .prompt .meta { color:var(--dim); flex:1; }
+.copy { white-space:nowrap; flex-shrink:0; font:inherit; font-size:12.5px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:6px; padding:3px 10px; cursor:pointer; }
+.copy.done { border-color:var(--ok); color:var(--ok); }
+pre { margin:0; padding:14px 16px; overflow:auto; max-height:420px; font:13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre-wrap; word-break:break-word; color:#e9e1d3; }
+details { margin:10px 0; } summary { cursor:pointer; color:var(--dim); }
+img.wide { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); display:block; margin:10px 0 4px; background:#000; }
+.cap { color:var(--dim); font-size:13px; margin:0 0 12px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+.stat { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--panel); }
+.stat b { display:block; font-size:24px; color:var(--hl); } .stat span { color:var(--dim); font-size:13px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:10px; padding:4px 16px 12px; background:var(--panel); }
+.card h3 small { color:var(--dim); font-weight:400; font-size:13px; }
+.card p { margin:0; color:#d9cfbf; font-size:14.5px; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; margin:10px 0; }
+th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+th { color:var(--dim); font-weight:600; }
+.ok { color:var(--ok); } .no { color:var(--hl); }
+footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:13px; }
+code.inline { font:13.5px ui-monospace, Menlo, monospace; background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">누구나쉽게 23편 · 2026-12-09 · TechKwon</div>
+  <h1>그림 한 장이 <em>게임</em>이 되기까지<br>프롬프트 모음</h1>
+  <p class="lead">나노바나나3(<code class="inline">gemini-nano-banana-3</code>)로 그림을 그리고 레이어를 떼고, Antigravity CLI(agy)에게 게임 조립을 맡겼어요. 실제로 쓴 프롬프트 원문을 순서대로 모았고, 같은 날 다른 사람들이 공개한 작업도 정리했어요.</p>
+  <div class="actions">
+    <a class="btn primary" href="./">게임 해 보기</a>
+    <a class="btn" href="#others">다른 사람들 작업</a>
+  </div>
+</header>
+<nav class="toc">
+  <a href="#s1">1 그림 한 장</a><a href="#s2">2 레이어 떼기</a><a href="#s3">3 agy 지시서</a><a href="#s4">4 agy가 쓴 프롬프트</a><a href="#s5">5 API 호출 모양</a><a href="#s6">6 구독만으로 될까</a><a href="#others">7 다른 사람들</a><a href="#s8">8 비용·한계</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>그림 한 장</h2>
+  <p class="sub">게임의 재료가 되는 장면. 앞뒤가 겹치지 않게 "물체 사이를 띄워 달라"고 적은 게 요령이에요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">장면 프롬프트</span><span class="meta">gemini-nano-banana-3 · 1K · 16:9 · 14.2초</span>
+    <button class="copy" type="button" aria-label="장면 프롬프트 복사">복사</button></figcaption>
+  <pre lang="en"><code>A cozy isometric game scene, hand-painted 2D game art style, viewed from a 3/4 top-down angle like a cozy adventure game map. A small traditional Korean hanok house with a curved tiled roof in the upper left, a low stone wall with a wooden gate, a persimmon tree with orange fruit, a stone well, a cluster of brown onggi clay pots on a stone platform, a small vegetable patch, a narrow stream crossed by flat stepping stones, a wooden treasure chest near the stream, a child explorer with a yellow backpack standing on the dirt path, and a fluffy white cat. Soft autumn afternoon light. Clear separation between objects, no text, no UI.</code></pre>
+</figure>
+  <img class="wide" src="assets/scene.jpg" alt="나노바나나3가 그린 가을 한옥 마당 아이소메트릭 장면" width="1344" height="756" loading="lazy" />
+  <p class="cap">결과 1344×756. 한옥, 대문과 담장, 감나무, 우물, 장독대, 텃밭, 징검다리, 보물 상자, 아이, 하얀 고양이.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>레이어 떼기 — 두 가지 방법</h2>
+  <p class="sub">같은 그림을 두 방식으로 나눠서, 다시 겹쳤을 때 원본과 얼마나 다른지 쟀어요(색 차이 30 넘는 픽셀 비율).</p>
+  <div class="stats">
+    <div class="stat"><b>17.0%</b><span>A. PNG 레이어(프롬프트) 차이 · 102.8초</span></div>
+    <div class="stat"><b>1.5%</b><span>B. SVG_LAYERING 차이 · 91.9초</span></div>
+  </div>
+  <h3>A. PNG 레이어 — 프롬프트로 나누기</h3>
+  <p class="sub">따로 정해진 기능이 아니라 프롬프트예요. 배경판 한 장 + 투명 PNG 물체 낱장. 배경판은 깨끗이 메워 주지만 몇 장은 크기·자리가 밀리고, 텃밭·벤치·호박은 사라졌어요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">PNG 레이어 프롬프트</span><span class="meta">그림을 함께 첨부 · imageConfig.background 없이</span>
+    <button class="copy" type="button" aria-label="PNG 레이어 프롬프트 복사">복사</button></figcaption>
+  <pre lang="en"><code>Split the attached image into separate, stackable layers, like the layered source file a designer would hand off.
+
+Output format (follow exactly):
+- One image per layer, ordered back to front.
+- Directly before each image, write a single line of text: `Layer: &lt;short name&gt;` (1 to 3 words). Write nothing else.
+
+First image, the background plate:
+- The full scene with every foreground element removed (characters, animals, objects, props), and the areas behind them filled in plausibly so the plate looks complete and natural on its own.
+- Keep lighting, perspective, color and texture identical to the original. Fully opaque.
+
+Each following image, one foreground element:
+- Exactly one distinct element on a fully transparent background (PNG with alpha channel). No backdrop, no checkerboard pattern, no white or colored fill, no added shadow or glow.
+- The same canvas size as the original image, with the element at exactly the same position, scale and rotation as in the original, so stacking all layers in order reproduces the original image.
+- If part of it was hidden behind another element, you may complete the hidden part.
+
+Number of layers: auto. If &quot;auto&quot;, choose yourself: give every element a game designer would want to move or collide with on its own its own layer (house, trees, rocks, well, pots, chest, character, animal), keeping tiny details with their parent.
+
+Do not add, remove, restyle or reinterpret anything else.</code></pre>
+</figure>
+  <img class="wide" src="media/layers-png.jpg" alt="PNG 방식 레이어 결과: 배경판과 물체 6장" loading="lazy" />
+  <h3>B. SVG_LAYERING — 작업 이름 하나</h3>
+  <p class="sub"><code class="inline">imageConfig.task</code>에 <code class="inline">SVG_LAYERING</code>을 넣으면 레이어가 든 SVG 한 장이 와요. 자리는 정확한데, 한옥·감나무·장독대 같은 큰 물체는 배경에 남겨 둬요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">SVG 레이어 프롬프트</span><span class="meta">그림을 함께 첨부</span>
+    <button class="copy" type="button" aria-label="SVG 레이어 프롬프트 복사">복사</button></figcaption>
+  <pre lang="en"><code>Split the attached image into separate, editable SVG layers: a background layer plus one layer for each distinct object or character. Choose the number of layers yourself.</code></pre>
+</figure>
+  <figure class="prompt">
+  <figcaption><span class="pt">generationConfig</span><span class="meta">SVG 레이어일 때</span>
+    <button class="copy" type="button" aria-label="generationConfig 복사">복사</button></figcaption>
+  <pre lang="json"><code>{
+  &quot;generationConfig&quot;: {
+    &quot;imageConfig&quot;: {
+      &quot;imageSize&quot;: &quot;1K&quot;,
+      &quot;task&quot;: &quot;SVG_LAYERING&quot;
+    }
+  }
+}</code></pre>
+</figure>
+  <img class="wide" src="media/layers-svg.jpg" alt="SVG_LAYERING 결과: 배경과 물체 레이어" loading="lazy" />
+  <p class="cap">그래서 게임에서는 두 묶음을 섞었어요. 물체마다 어느 쪽이 맞는지는 agy가 골랐어요(아래 3번).</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>agy(Antigravity CLI)에게 준 지시서</h2>
+  <p class="sub">게임 폴더에 BRIEF.md를 두고 한 줄로 시켰어요. 86분 동안 혼자 레이어를 맞추고(73분), 그림을 3장 더 그리고, 게임을 만들었어요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">실행 명령</span><span class="meta">agy 1.5.25 · 비대화 모드</span>
+    <button class="copy" type="button" aria-label="실행 명령 복사">복사</button></figcaption>
+  <pre lang="sh"><code>agy -p &quot;Read BRIEF.md in this folder and complete it fully. Work autonomously; do not ask questions. When finished, reply with a short summary of what you built, the Nano Banana 3 calls you made, and remaining issues.&quot; --model gemini-4-neon-high --dangerously-skip-permissions --output-format stream-json</code></pre>
+</figure>
+  <details><summary>BRIEF.md 전문 펼치기 (영어, 72줄)</summary>
+  <figure class="prompt">
+  <figcaption><span class="pt">BRIEF.md</span><span class="meta">게임 폴더에 둔 지시서</span>
+    <button class="copy" type="button" aria-label="BRIEF.md 복사">복사</button></figcaption>
+  <pre lang="md"><code># Brief: turn one picture into a playable game
+
+You are building a small web game demo in this folder. The whole point of the demo: a single
+image made by Nano Banana 3 (Google&#x27;s image model, `gemini-nano-banana-3`) becomes a game you
+can walk around in. It will be shown in a Korean YouTube lecture for teachers, so it must look
+polished and work on the first try.
+
+## What you have (src_assets/)
+- `scene.jpg` (1344x756): the original picture. An isometric (3/4 top-down) Korean hanok
+  courtyard in autumn: hanok house, low stone wall with a roofed wooden gate, persimmon tree,
+  stone well, onggi clay pots on a stone platform, vegetable patch, bench, pumpkins, a stream
+  with flat stepping stones, a treasure chest, a child with a yellow backpack, a white cat.
+- PNG layers from Nano Banana 3 (prompt-based split, same canvas size as scene.jpg):
+  - `png-layer-0.jpg` background plate (everything removed, holes filled)
+  - `png-layer-1.png` hanok house, `-2` persimmon tree, `-3` well and pots, `-4` treasure chest,
+    `-5` boy, `-6` white cat (transparent PNGs)
+  - KNOWN PROBLEM: re-stacking these does NOT reproduce scene.jpg (16.8% of pixels differ).
+    Some layers are shifted or scaled (the pot platform got bigger and moved), and the vegetable
+    patch, bench and pumpkins vanished from the plate without getting a layer.
+- `svg-layers.svg` (9.4 MB, viewBox 1280x720): Nano Banana 3 `SVG_LAYERING` output. Groups
+  `layer-background`, `layer-well`, `layer-boy`, `layer-cat`, `layer-bench`, `layer-chest`,
+  `layer-pumpkins` with embedded raster images. Re-rendering it matches scene.jpg closely (1.7%
+  difference), but the house, tree and pots stay inside the background.
+- `rsvg-convert` and ImageMagick (`magick`) are installed. Python 3 with Pillow and numpy is
+  available (no OpenCV).
+
+## Nano Banana 3 calls (paid, keep it small)
+`python3 ../tools/nb3.py gen &lt;out_prefix&gt; &quot;&lt;prompt&gt;&quot; --size 1K [--aspect 1:1] [--bg TRANSPARENT] [--img ref.png ...]`
+writes `&lt;out_prefix&gt;-00.png` etc. and logs usage. You may make AT MOST 3 calls in total, and
+only for things that cannot be cut from the existing files, for example:
+1. a walking sprite sheet for the child (4 directions x 4 frames, transparent background,
+   same art style, use a crop of the boy as `--img` reference);
+2. optionally a black/white walkability mask of scene.jpg (white = ground you can walk on,
+   black = walls, buildings, water except the stepping stones), same aspect ratio.
+Never print or copy the API key; nb3.py reads it by itself.
+
+## Game to build (no build step: plain `index.html` + `game.js` + `assets/`, opens from a
+local static server)
+1. Intro sequence that tells the story in ~12 seconds, with short Korean captions:
+   - &quot;그냥 그림 한 장&quot; (show scene.jpg full screen)
+   - &quot;AI가 장면을 이해하고&quot; (thin boxes with English IDs snap onto each object: HOUSE, TREE,
+     WELL, POTS, CHEST, PLAYER, CAT, STONES...)
+   - &quot;물건을 하나씩 떼어 내서&quot; (the layers lift off the plate with a slight 3D tilt and shadow)
+   - &quot;다시 세계로 조립하면&quot; (they drop back, collision outlines flash briefly)
+   - &quot;이제 게임&quot; (player gets control). A key press or tap skips the intro.
+2. Play:
+   - Move the child with arrow keys / WASD, and with on-screen touch controls on mobile.
+     Use the walking sprite if you made one; otherwise bob and flip the cut-out.
+   - Depth sorting by each object&#x27;s foot (base) line, so the child walks BEHIND the house,
+     tree, well and pots when above their base and in FRONT when below. This is the classic
+     failure of this kind of demo; get it right.
+   - Collision: the child cannot walk through buildings, walls, the well, pots, tree trunk or
+     water; the stepping stones cross the stream. Use the mask or hand-tuned polygons.
+   - The cat follows the child at a distance with a little lag.
+   - Treasure chest: walking next to it and pressing Space/E (or tapping) opens it with a small
+     burst and a Korean line (&quot;찾았다! 감 세 개&quot;). Persimmon tree: same interaction drops a
+     persimmon.
+   - Camera follows the child with smooth easing at 1.6x zoom, clamped to the picture.
+3. Fixing the layer problems is part of the job: align the PNG layers back to their place in
+   scene.jpg (for example by searching the best offset/scale against scene.jpg with numpy), and
+   decide per object whether to use the SVG layer or the PNG layer. Write what you did and the
+   measured numbers in `NOTES.md` (Korean is fine). Keep the original files unchanged; put
+   processed images in `assets/`.
+4. Look: no UI clutter, a thin top-left title &quot;한옥 마당 — 그림 한 장으로 만든 게임&quot;, small
+   bottom hint for controls, and a &quot;처음부터&quot; button that replays the intro.
+
+## Done means
+- `python3 -m http.server` in this folder and opening `index.html` works with no console errors.
+- The intro plays, then the child walks, collides, goes behind and in front of objects
+  correctly, the cat follows, chest and tree interactions work.
+- `NOTES.md` lists every Nano Banana 3 call you made and why, the alignment numbers, and
+  anything that still looks wrong.</code></pre>
+</figure>
+  </details>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>agy가 스스로 쓴 나노바나나3 프롬프트</h2>
+  <p class="sub">지시서에 "최대 3번"이라고 적어 줬더니, 아이 걷기 시트와 걷기 지도, 그리고 시키지 않은 고양이 걷기 시트를 그렸어요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">아이 걷기 시트 (4×4)</span><span class="meta">1K · 1:1 · 투명 배경 · 아이 그림 참조 · 13.8초</span>
+    <button class="copy" type="button" aria-label="아이 걷기 시트 (4×4) 복사">복사</button></figcaption>
+  <pre lang="en"><code>Create a clean 2D game walking sprite sheet for this exact child character (wearing the same tan cap, brown jacket with grey hoodie collar, bright yellow backpack, dark grey pants, and brown boots, drawn in the exact same warm hand-drawn ink-and-watercolor storybook illustration style with dark brown outlines). Arrange in a strict, evenly spaced 4x4 grid (4 rows by 4 columns, 16 sprites total) with generous transparent padding around each sprite and NO grid lines, NO borders, NO text, NO labels, NO ground shadows. Each sprite must be the exact same height and centered in its grid cell, feet aligned on a consistent baseline per row. Row 1 (top): walking down toward the camera (front 3/4 view, 4-frame walk cycle: idle, left step, idle, right step). Row 2: walking left (side profile facing left, 4-frame walk cycle, yellow backpack visible on back). Row 3: walking right (side profile facing right, 4-frame walk cycle, yellow backpack visible on back). Row 4 (bottom): walking up away from the camera (back view showing the yellow backpack prominently, 4-frame walk cycle).</code></pre>
+</figure>
+  <figure class="prompt">
+  <figcaption><span class="pt">걷기 지도 (흑백 마스크)</span><span class="meta">1K · 16:9 · 원본 장면 참조 · 23.6초</span>
+    <button class="copy" type="button" aria-label="걷기 지도 (흑백 마스크) 복사">복사</button></figcaption>
+  <pre lang="en"><code>Generate a strict pure black-and-white 2D top-down walkability collision mask that aligns pixel-for-pixel with this exact isometric scene. PURE WHITE (#FFFFFF) = flat walkable ground (the dirt path outside the wall, the open courtyard dirt floor inside the wall, the open wooden gate doorway passage connecting outside and inside, the flat grassy banks on both sides of the stream, and the 5 flat grey stepping stones crossing the stream as a continuous walkable bridge). PURE BLACK (#000000) = all non-walkable obstacles: the hanok house and its stone foundation/firewood, all perimeter stone walls and gate posts/doors (leave the central doorway passage between the two open doors WHITE), the stone well and bucket, the onggi clay pots stone platform, the persimmon tree trunk, the vegetable patch with cabbages, the wooden bench, the treasure chest, the pumpkin patches and rocks/bushes, and the blue stream water (EXCEPT the stepping stones which MUST be WHITE). Output ONLY flat solid pure white and pure black regions with crisp edges, no grey shading, no textures, no text.</code></pre>
+</figure>
+  <figure class="prompt">
+  <figcaption><span class="pt">고양이 걷기 시트 (4×4)</span><span class="meta">1K · 1:1 · 투명 배경 · 고양이 그림 참조 · 12.9초</span>
+    <button class="copy" type="button" aria-label="고양이 걷기 시트 (4×4) 복사">복사</button></figcaption>
+  <pre lang="en"><code>Create a clean 2D game walking sprite sheet for this exact cute white cat (cream-white fur with soft warm beige shading, happy curved smiling eyes, tiny pink nose, upright curved tail, drawn in the exact same warm hand-drawn ink-and-watercolor storybook illustration style with dark brown outlines). Arrange in a strict, evenly spaced 4x4 grid (4 rows by 4 columns, 16 sprites total) with generous transparent padding around each sprite and NO grid lines, NO borders, NO text, NO labels, NO ground shadows. Each sprite must be the exact same scale and centered in its grid cell, paws aligned on a consistent baseline per row. Row 1 (top): trotting down toward the camera (front view, 4-frame walk cycle). Row 2: trotting left (side profile facing left, tail up, 4-frame cute trot cycle). Row 3: trotting right (side profile facing right, tail up, 4-frame cute trot cycle). Row 4 (bottom): trotting up away from the camera (back view showing tail up, 4-frame walk cycle).</code></pre>
+</figure>
+  <img class="wide" src="assets/boy_walk.png" alt="아이 4방향 걷기 스프라이트 시트" style="max-width:420px;background:#2a241e" loading="lazy" />
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>API 호출 모양</h2>
+  <p class="sub">NB3 Playground 소스(Apache-2.0)를 보고 맞춘 요청이에요. <code class="inline">generateContent</code> 한 번에 그림이 와요. 키는 요청 머리(<code class="inline">x-goog-api-key</code>)에만 넣고 코드나 화면에 적지 마세요.</p>
+  <figure class="prompt">
+  <figcaption><span class="pt">요청 본문</span><span class="meta">POST …/v1beta/models/gemini-nano-banana-3:generateContent</span>
+    <button class="copy" type="button" aria-label="요청 본문 복사">복사</button></figcaption>
+  <pre lang="json"><code>{
+  &quot;contents&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;text&quot;: &quot;&lt;프롬프트&gt;&quot;
+        },
+        {
+          &quot;inlineData&quot;: {
+            &quot;mimeType&quot;: &quot;image/jpeg&quot;,
+            &quot;data&quot;: &quot;&lt;참조 그림 base64 (있을 때)&gt;&quot;
+          }
+        }
+      ]
+    }
+  ],
+  &quot;generationConfig&quot;: {
+    &quot;responseModalities&quot;: [
+      &quot;TEXT&quot;,
+      &quot;IMAGE&quot;
+    ],
+    &quot;thinkingConfig&quot;: {
+      &quot;thinkingLevel&quot;: &quot;MEDIUM&quot;
+    },
+    &quot;imageConfig&quot;: {
+      &quot;imageSize&quot;: &quot;1K&quot;,
+      &quot;aspectRatio&quot;: &quot;16:9&quot;,
+      &quot;background&quot;: &quot;TRANSPARENT&quot;
+    }
+  }
+}</code></pre>
+</figure>
+  <p class="cap"><code class="inline">background</code>는 TRANSPARENT 또는 OPAQUE, <code class="inline">imageSize</code>는 512·1K·2K·4K, <code class="inline">thinkingLevel</code>은 MINIMAL·MEDIUM·HIGH.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>API 키 없이 agy 구독만으로 될까? (2026-12-09 시험)</h2>
+  <p class="sub">agy 안에는 그림 도구(<code class="inline">generate_image</code>, image-generator 하위 에이전트)가 따로 있어요. API 키를 빼고 같은 일을 시켜 봤어요.</p>
+  <table>
+    <tr><th>시킨 일</th><th>결과</th></tr>
+    <tr><td>그림 한 장 (하얀 고양이)</td><td class="ok">됨 · 1024×1024 · 12초</td></tr>
+    <tr><td>보물 상자만 투명 배경 레이어로</td><td class="ok">됨 · 진짜 알파 채널, 원본과 같은 자리(겹친 픽셀 평균 차이 4.5)</td></tr>
+    <tr><td>걷기 지도 (흑백 마스크)</td><td>됨, 다만 우물·바위 몇 곳이 틀림 · 20초</td></tr>
+    <tr><td>아이 걷기 시트</td><td class="no">실패 · 429 “이 모델 사용량을 다 썼어요, 4시간 54분 뒤 초기화”</td></tr>
+  </table>
+  <img class="wide" src="media/agy-sub-chest.jpg" alt="원본, 투명 레이어, 겹쳐 본 모습" style="max-width:620px" loading="lazy" />
+  <p class="cap">결론: 구독만으로도 그림·투명 레이어가 돼요. 하지만 세 장 만에 한도가 찼고, SVG_LAYERING·크기 고르기 같은 API 설정은 도구에 없어요. 도구 결과에 모델 이름도 나오지 않아요. 넉넉히 쓰려면 결제가 연결된 API 키가 필요해요.</p>
+</section>
+
+<section id="others">
+  <h2><span class="n">7</span>같은 날 다른 사람들의 나노바나나3 작업</h2>
+  <p class="sub">2026-12-09 X에서 모은 글이에요. 프롬프트 원문은 각 글에서 확인하세요.</p>
+  <div class="cards">
+<article class="card"><h3><a href="https://x.com/henrik_gombos/status/2130388006540628048" target="_blank" rel="noopener">Henrik Gombos</a> <small>@henrik_gombos</small></h3><p>이번 편의 출발점. 그림 한 장 → 장면 이해(물체마다 이름표) → 물체를 낱장 에셋으로 → 충돌 영역 → 걸어 다니는 게임까지 34초 영상으로 보여 줌. 댓글에서는 앞뒤 순서(깊이 정렬)와 4칸 걷기가 약점으로 꼽힘.</p></article>
+<article class="card"><h3><a href="https://x.com/fofrAI/status/2130387363301879969" target="_blank" rel="noopener">fofr</a> <small>@fofrAI</small></h3><p>&quot;Sprite Hop&quot;: 사진 한 장으로 투명 배경 스프라이트 시트(플랫포머·아이소메트릭·탑다운, 걷기·점프)를 만들고 캔버스에서 바로 움직여 보는 앱. 앱을 만든 프롬프트 전문을 글에 공개함 — 원문에서 확인하세요.</p></article>
+<article class="card"><h3><a href="https://x.com/photonstorm/status/2130348942789390559" target="_blank" rel="noopener">Richard Davey</a> <small>@photonstorm (Phaser 제작자)</small></h3><p>몇 주 미리 써 본 기능 정리: 진짜 알파 채널 PNG, 표시한 부분만 지우기, 한 번에 레이어 20장, SVG 레이어, 흑백 하드 마스크, 8K 업스케일, 3D 모델 UV 텍스처 바꾸기. 시험 475개를 한 페이지에 모아 공개.</p></article>
+<article class="card"><h3><a href="https://x.com/davidpham_vh/status/2130451910226506185" target="_blank" rel="noopener">David Pham</a> <small>@davidpham_vh</small></h3><p>Henrik과 같은 흐름(그림 → 물체 찾기 → 레이어 → 걷기 → 플레이). 만드는 법 스레드: Gemini API 키 + 코딩 에이전트 + 구글 demolab의 nano-banana-parallax 스킬.</p></article>
+<article class="card"><h3><a href="https://x.com/NeoAIForecast/status/2130439622731895000" target="_blank" rel="noopener">Neo</a> <small>@NeoAIForecast</small></h3><p>아이들과 앉아 아이들 아이디어를 나노바나나3로 그리고 Gemini Neon으로 플레이 가능한 게임까지. 답글 기준 그림 프롬프트에서 게임까지 약 30분.</p></article>
+  </div>
+  <h3>바로 써 볼 수 있는 것</h3>
+  <ul>
+    <li><a href="https://aistudio.google.com/apps/bundled/nb3_playground" target="_blank" rel="noopener">NB3 Playground</a> — AI 스튜디오 갤러리의 구글 공식 앱. 하드 마스크 편집, 투명 배경, 레이어 분해, SVG 내보내기. 키 없이 열면 데모 모드(미리 넣은 결과)예요.</li>
+    <li><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">google-gemini/demolab</a> — 구글 공식 데모 재현 스킬 모음(Apache-2.0). 그중 <code class="inline">nano-banana-parallax</code>가 투명 레이어로 패럴랙스 사이트를 만드는 스킬이에요.
+      <figure class="prompt">
+  <figcaption><span class="pt">스킬 설치</span><span class="meta">코딩 에이전트에서</span>
+    <button class="copy" type="button" aria-label="스킬 설치 복사">복사</button></figcaption>
+  <pre lang="sh"><code>npx skills add google-gemini/demolab --skill nano-banana-parallax</code></pre>
+</figure></li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>비용과 남은 흠</h2>
+  <div class="stats">
+    <div class="stat"><b>6번</b><span>나노바나나3 호출 (제가 3 · agy가 3)</span></div>
+    <div class="stat"><b>21,666</b><span>결과 토큰</span></div>
+    <div class="stat"><b>86분</b><span>agy 혼자 일한 시간</span></div>
+  </div>
+  <p>청구는 0원이었어요(이번 달 사용분이 크레딧으로 상쇄). 지출 페이지는 반나절~하루 늦게 반영돼요.</p>
+  <p>게임에 남은 흠: 고양이가 대문 지붕 위에 그려지는 자리, 열린 상자 그림 없음, 걷기 4칸, 장독대 색감 차이. 게임 코드는 agy가 만든 그대로이고, 이 사이트에는 테크권 로고 화면·전체 화면 버튼·작은 화면 정리·그림 다시 받기만 더했어요.</p>
+</section>
+
+<footer>
+  TechKwon · 누구나쉽게 23편 자료. 이 사이트는 로그인·분석 도구·외부 전송이 없어요. 원본 그림과 게임 코드는 나노바나나3와 agy가 만들었어요.
+</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+  const t = b.closest('figure').querySelector('pre').innerText;
+  try { await navigator.clipboard.writeText(t); b.textContent = '복사됨'; b.classList.add('done'); }
+  catch { b.textContent = '직접 선택해 복사'; }
+  setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1600);
+}));
+</script>
+</body>
+</html>
